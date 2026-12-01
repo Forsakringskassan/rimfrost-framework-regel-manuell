@@ -2,6 +2,16 @@
 
 Changelog of rimfrost-framework-regel-manuell.
 
+## 1.7.0 (2026-12-01)
+
+### Features
+
+-  Add per-request handlaggningInstanceBaseUrl support and upgrade regel-oul to 0.4.0 ([eb53b](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/eb53bb6b9e62853) Ulf Slunga)  
+
+### Dependency updates
+
+- update dependency org.awaitility:awaitility to v4.4.0 ([3e4b2](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/3e4b2cfb5035e3d) renovate[bot])  
+- update forsakringskassan/.github digest to 1c8b290 ([63b6a](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/63b6a916d18bf25) renovate[bot])  
 ## 1.6.4 (2026-11-25)
 
 ### Bug Fixes
