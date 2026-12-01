@@ -19,6 +19,7 @@ import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellMiddlewareServic
 import se.fk.rimfrost.framework.regel.manuell.logic.entity.Idtyp;
 import se.fk.rimfrost.framework.regel.manuell.logic.identity.UserIdentityHolder;
 import se.fk.rimfrost.framework.regel.oul.logic.OulUppgiftService;
+import se.fk.rimfrost.framework.regel.RegelTestData;
 import se.fk.rimfrost.framework.regel.oul.logic.entity.OulCorrelationData;
 import se.fk.rimfrost.framework.regel.oul.logic.exception.OulServiceException;
 import se.fk.rimfrost.framework.sid.adapter.SidAdapter;
@@ -62,8 +63,9 @@ public class RegelManuellMiddlewareServiceExceptionTest
    void read_should_throw_with_mapped_status_when_getHandlaggning_throws(HandlaggningException.ErrorType errorType)
          throws HandlaggningException
    {
+      givenSuccessfulCorrelationData();
       doThrow(new HandlaggningException(errorType, "error"))
-            .when(handlaggningAdapter).readHandlaggning(any());
+            .when(handlaggningAdapter).readHandlaggning(any(), any());
 
       var ex = assertThrows(RegelManuellException.class, () -> service.read(UUID.randomUUID()));
 
@@ -76,8 +78,9 @@ public class RegelManuellMiddlewareServiceExceptionTest
    void update_should_throw_with_mapped_status_when_getHandlaggning_throws(HandlaggningException.ErrorType errorType)
          throws HandlaggningException
    {
+      givenSuccessfulCorrelationData();
       doThrow(new HandlaggningException(errorType, "error"))
-            .when(handlaggningAdapter).readHandlaggning(any());
+            .when(handlaggningAdapter).readHandlaggning(any(), any());
 
       var ex = assertThrows(RegelManuellException.class, () -> service.update(UUID.randomUUID(), "request"));
 
@@ -102,11 +105,11 @@ public class RegelManuellMiddlewareServiceExceptionTest
             .handlaggningspecifikationId(UUID.randomUUID())
             .build();
 
-      when(handlaggningAdapter.readHandlaggning(handlaggning.id())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       givenSuccessfulCorrelationData();
       givenOulUppgiftUtforare(ID_TYP, ID_VARDE);
       doThrow(new HandlaggningException(errorType, "error"))
-            .when(handlaggningAdapter).updateHandlaggning(any());
+            .when(handlaggningAdapter).updateHandlaggning(any(), any());
 
       var ex = assertThrows(RegelManuellException.class, () -> service.update(handlaggning.id(), "request"));
 
@@ -129,12 +132,12 @@ public class RegelManuellMiddlewareServiceExceptionTest
             .handlaggningspecifikationId(UUID.randomUUID())
             .build();
 
-      when(handlaggningAdapter.readHandlaggning(handlaggning.id())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       givenUserIdentity();
       givenSuccessfulCorrelationData();
       givenOulUppgiftUtforare(ID_TYP, ID_VARDE);
       doThrow(new HandlaggningException(errorType, "error"))
-            .when(handlaggningAdapter).updateHandlaggning(any());
+            .when(handlaggningAdapter).updateHandlaggning(any(), any());
 
       var ex = assertThrows(RegelManuellException.class, () -> service.update(handlaggning.id(), "request"));
 
@@ -147,6 +150,7 @@ public class RegelManuellMiddlewareServiceExceptionTest
    {
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.oulUppgiftId()).thenReturn(UUID.randomUUID());
+      when(correlationData.handlaggningInstanceBaseUrl()).thenReturn(RegelTestData.HANDLAGGNING_INSTANCE_BASE_URL);
       when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
    }
 

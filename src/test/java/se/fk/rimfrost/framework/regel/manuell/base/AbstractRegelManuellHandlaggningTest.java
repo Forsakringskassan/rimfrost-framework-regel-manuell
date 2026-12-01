@@ -19,7 +19,7 @@ public abstract class AbstractRegelManuellHandlaggningTest extends AbstractRegel
    @DisplayName("FRMM-FR-01.2: GET-anrop skickas mot handläggningstjänsten vid inkommande RegelDataRequest")
    void should_create_initial_handlaggning_request(String handlaggningId)
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       var handlaggningRequests = WireMockRegelManuell.waitForHandlaggningRequests(handlaggningId, RequestMethod.GET, 1);
       Assertions.assertEquals(1, handlaggningRequests.size());
    }
@@ -32,7 +32,7 @@ public abstract class AbstractRegelManuellHandlaggningTest extends AbstractRegel
    @DisplayName("FRMM-FR-05.2, FRMM-FR-05.6: Handläggningsärendet uppdateras med slutstatus AVSLUTAD och utfördTs vid avslutning")
    void should_put_handlaggning_with_uppgiftstatus_avslutad(String handlaggningId) throws Exception
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
       sendPostRegelManuellHandlaggningDone(handlaggningId);
       var uppgift = se.fk.rimfrost.framework.regel.WireMockHandlaggning.getUppgiftFromLastPutHandlaggning(handlaggningId);
@@ -47,7 +47,7 @@ public abstract class AbstractRegelManuellHandlaggningTest extends AbstractRegel
    @DisplayName("FRMM-FR-05.6: Utföringstidsstämpel sätts på handläggningsärendet vid avslutning")
    void should_put_handlaggning_with_utford_ts(String handlaggningId) throws Exception
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
       sendPostRegelManuellHandlaggningDone(handlaggningId);
       var uppgift = se.fk.rimfrost.framework.regel.WireMockHandlaggning.getUppgiftFromLastPutHandlaggning(handlaggningId);

@@ -34,7 +34,7 @@ public class RegelManuellDoneFaultHandlingTest extends AbstractRegelManuellTest
    void done_should_return_mapped_status_when_read_handlaggning_fails(
          String handlaggningId, int handlaggningHttpStatus, int expectedDoneStatus) throws Exception
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
 
       var server = WireMockRegelManuell.getWireMockServer();
@@ -68,7 +68,7 @@ public class RegelManuellDoneFaultHandlingTest extends AbstractRegelManuellTest
    void done_should_return_204_and_still_send_regel_response_when_final_update_handlaggning_fails(
          String handlaggningId) throws Exception
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
 
       var server = WireMockRegelManuell.getWireMockServer();

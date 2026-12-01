@@ -10,6 +10,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 import se.fk.rimfrost.framework.regel.RegelKafkaConnector;
 import se.fk.rimfrost.framework.regel.RegelTestData;
+import se.fk.rimfrost.framework.regel.manuell.helpers.WireMockRegelManuell;
 import se.fk.rimfrost.framework.regel.oul.logic.entity.OulUppgiftSpec;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -24,7 +25,7 @@ public abstract class AbstractRegelManuellOulTest extends AbstractRegelManuellTe
    @DisplayName("FRMM-FR-02.2, FRMM-FR-02.3: OUL-uppgiften skapas med korrekt regelnamn, beskrivning, affärslogik, roll och URL")
    void should_create_correct_oul_request(String handlaggningId) throws Exception
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       var captor = ArgumentCaptor.forClass(OulUppgiftSpec.class);
       Mockito.verify(oulUppgiftService, Mockito.timeout(5000)).createOulUppgift(captor.capture());
       var spec = captor.getValue();
@@ -34,6 +35,7 @@ public abstract class AbstractRegelManuellOulTest extends AbstractRegelManuellTe
       Assertions.assertEquals("C", spec.verksamhetslogik());
       Assertions.assertEquals("ANSVARIG_HANDLAGGARE", spec.roll());
       Assertions.assertTrue(spec.url().contains(basePath()));
+      Assertions.assertEquals(WireMockRegelManuell.getWireMockServer().baseUrl(), spec.handlaggningInstanceBaseUrl());
       Assertions.assertNotNull(spec.erbjudande());
       Assertions.assertNotNull(spec.erbjudande().getId());
       Assertions.assertNotNull(spec.erbjudande().getNamn());
@@ -48,7 +50,7 @@ public abstract class AbstractRegelManuellOulTest extends AbstractRegelManuellTe
    void should_include_cloudevent_attributes_in_oul_request(String handlaggningId) throws Exception
    {
       var testRequest = RegelTestData.newRegelRequestMessagePayload(handlaggningId);
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       var captor = ArgumentCaptor.forClass(OulUppgiftSpec.class);
       Mockito.verify(oulUppgiftService, Mockito.timeout(5000)).createOulUppgift(captor.capture());
       var attributes = captor.getValue().cloudEventAttributes();
@@ -75,6 +77,7 @@ public abstract class AbstractRegelManuellOulTest extends AbstractRegelManuellTe
    {
       var payload = RegelTestData.newRegelRequestMessagePayload(handlaggningId);
       payload.getData().setProcessvyUrl("/process/vah");
+      payload.getData().setHandlaggningInstanceBaseUrl(WireMockRegelManuell.getWireMockServer().baseUrl());
       inMemoryConnector.source(RegelKafkaConnector.regelRequestsChannel).send(payload);
       var captor = ArgumentCaptor.forClass(OulUppgiftSpec.class);
       Mockito.verify(oulUppgiftService, Mockito.timeout(5000)).createOulUppgift(captor.capture());
@@ -91,7 +94,7 @@ public abstract class AbstractRegelManuellOulTest extends AbstractRegelManuellTe
    @DisplayName("FRMM-FR-11.2: OUL-uppgiften skapas utan processvyUrl när regelanropet saknar den")
    void should_create_oul_uppgift_without_processvy_url(String handlaggningId) throws Exception
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       var captor = ArgumentCaptor.forClass(OulUppgiftSpec.class);
       Mockito.verify(oulUppgiftService, Mockito.timeout(5000)).createOulUppgift(captor.capture());
       var spec = captor.getValue();

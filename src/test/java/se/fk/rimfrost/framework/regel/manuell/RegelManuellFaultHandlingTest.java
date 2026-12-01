@@ -39,7 +39,7 @@ public class RegelManuellFaultHandlingTest extends AbstractRegelManuellTest
                   .willReturn(WireMock.serverError()));
       try
       {
-         regelKafkaConnector.sendRegelRequest(handlaggningId);
+         regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
          var regelResponse = regelKafkaConnector.waitForRegelResponse();
          assertEquals(expectedUtfall, regelResponse.getData().getUtfall());
          assertEquals(RegelFelkod.RIMFROST_HANDLAGGNING_READ_FAILURE, regelResponse.getData().getError().getFelkod());
@@ -65,7 +65,7 @@ public class RegelManuellFaultHandlingTest extends AbstractRegelManuellTest
       Mockito.doThrow(new RegelCancelledException(info, "Handlaggning update failed", null)).when(oulUppgiftService)
             .createOulUppgift(any());
 
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       var regelResponse = regelKafkaConnector.waitForRegelResponse();
       assertEquals(expectedUtfall, regelResponse.getData().getUtfall());
       assertEquals(RegelFelkod.RIMFROST_HANDLAGGNING_WRITE_FAILURE, regelResponse.getData().getError().getFelkod());

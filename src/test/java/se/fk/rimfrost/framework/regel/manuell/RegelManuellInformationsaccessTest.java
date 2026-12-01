@@ -24,6 +24,7 @@ import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellMiddlewareServic
 import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellTestService;
 import se.fk.rimfrost.framework.regel.manuell.logic.identity.UserIdentityHolder;
 import se.fk.rimfrost.framework.regel.oul.logic.OulUppgiftService;
+import se.fk.rimfrost.framework.regel.RegelTestData;
 import se.fk.rimfrost.framework.regel.oul.logic.entity.OulCorrelationData;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -171,7 +172,7 @@ public class RegelManuellInformationsaccessTest
       when(handlaggning.skapadTS()).thenReturn(OffsetDateTime.now());
       when(handlaggning.handlaggningspecifikationId()).thenReturn(UUID.randomUUID());
       when(handlaggning.yrkande()).thenReturn(yrkande);
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(identityAdapter.getIdentity(any())).thenReturn(ImmutableIdtyp.builder().typId(ID_TYP).varde(ID_VARDE).build());
       userIdentityHolder.setIdentity(
             se.fk.rimfrost.framework.regel.manuell.logic.entity.ImmutableIdtyp.builder().typId(ID_TYP).varde(ID_VARDE).build());
@@ -183,6 +184,7 @@ public class RegelManuellInformationsaccessTest
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.uppgift()).thenReturn(mock(Uppgift.class));
       when(correlationData.oulUppgiftId()).thenReturn(oulUppgiftId);
+      when(correlationData.handlaggningInstanceBaseUrl()).thenReturn(RegelTestData.HANDLAGGNING_INSTANCE_BASE_URL);
       when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
    }
 }
