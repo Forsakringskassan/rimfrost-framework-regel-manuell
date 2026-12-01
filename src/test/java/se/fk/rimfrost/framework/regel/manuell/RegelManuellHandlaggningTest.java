@@ -40,7 +40,7 @@ public class RegelManuellHandlaggningTest extends AbstractRegelManuellHandlaggni
    {
       var handlaggningId = "5367f6b8-cc4a-11f0-8de9-199901011234";
       regelManuellTestService.setNextUtfall(utfall);
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
       sendPostRegelManuellHandlaggningDone(handlaggningId);
       var uppgift = WireMockHandlaggning.getUppgiftFromLastPutHandlaggning(handlaggningId);

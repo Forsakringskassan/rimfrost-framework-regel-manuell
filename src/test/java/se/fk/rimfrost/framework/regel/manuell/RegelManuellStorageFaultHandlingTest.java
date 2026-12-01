@@ -36,7 +36,7 @@ public class RegelManuellStorageFaultHandlingTest extends AbstractRegelManuellTe
                   .willReturn(WireMock.serverError()));
       try
       {
-         regelKafkaConnector.sendRegelRequest(handlaggningId);
+         regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
          regelKafkaConnector.waitForRegelResponse();
 
          Mockito.verify(oulUppgiftService, Mockito.never()).endOulUppgift(any(), any());

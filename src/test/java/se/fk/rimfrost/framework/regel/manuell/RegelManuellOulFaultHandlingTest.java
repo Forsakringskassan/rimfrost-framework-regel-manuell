@@ -36,7 +36,7 @@ public class RegelManuellOulFaultHandlingTest extends AbstractRegelManuellTest
       Mockito.doThrow(new OulServiceException(OulServiceException.ErrorType.SERVICE_UNAVAILABLE, "OUL is down"))
             .when(oulUppgiftService).createOulUppgift(any());
 
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
 
       var regelResponse = regelKafkaConnector.waitForRegelResponse();
       assertEquals(expectedUtfall, regelResponse.getData().getUtfall());
@@ -54,7 +54,7 @@ public class RegelManuellOulFaultHandlingTest extends AbstractRegelManuellTest
       Mockito.doThrow(new OulServiceException(OulServiceException.ErrorType.UNEXPECTED_ERROR, "OUL is broken"))
             .when(oulUppgiftService).endOulUppgift(any(), any());
 
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
 
       given()
@@ -76,7 +76,7 @@ public class RegelManuellOulFaultHandlingTest extends AbstractRegelManuellTest
       Mockito.doThrow(new OulServiceException(OulServiceException.ErrorType.NOT_FOUND, "OUL id not found"))
             .when(oulUppgiftService).endOulUppgift(any(), any());
 
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
 
       given()

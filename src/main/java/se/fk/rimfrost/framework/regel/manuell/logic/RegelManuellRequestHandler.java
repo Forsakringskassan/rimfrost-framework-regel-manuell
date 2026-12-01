@@ -100,11 +100,12 @@ public class RegelManuellRequestHandler
       try
       {
          cloudEvent = buildCloudEvent(request);
-         var handlaggning = getHandlaggning(request.handlaggningId(), cloudEvent);
+         var handlaggning = getHandlaggning(request.handlaggningInstanceBaseUrl(), request.handlaggningId(), cloudEvent);
          var erbjudandeNamn = erbjudandeReferensdata.getErbjudandeNamn(handlaggning.yrkande().ingangtypId());
 
          var spec = ImmutableOulUppgiftSpec.builder()
                .handlaggningId(request.handlaggningId())
+               .handlaggningInstanceBaseUrl(request.handlaggningInstanceBaseUrl())
                .handlaggning(handlaggning)
                .cloudEventData(cloudEvent)
                .cloudEventAttributes(CloudEventAttributesMapper.toAttributes(cloudEvent))
@@ -164,7 +165,7 @@ public class RegelManuellRequestHandler
       Handlaggning handlaggning;
       try
       {
-         handlaggning = handlaggningAdapter.readHandlaggning(handlaggningId);
+         handlaggning = handlaggningAdapter.readHandlaggning(correlation.handlaggningInstanceBaseUrl(), handlaggningId);
       }
       catch (HandlaggningException e)
       {
@@ -204,7 +205,7 @@ public class RegelManuellRequestHandler
             .build();
       try
       {
-         handlaggningAdapter.updateHandlaggning(handlaggningUpdate);
+         handlaggningAdapter.updateHandlaggning(correlation.handlaggningInstanceBaseUrl(), handlaggningUpdate);
       }
       catch (Exception e)
       {
@@ -239,11 +240,11 @@ public class RegelManuellRequestHandler
             .build();
    }
 
-   private Handlaggning getHandlaggning(UUID handlaggningId, CloudEventData cloudEventData)
+   private Handlaggning getHandlaggning(String baseUrl, UUID handlaggningId, CloudEventData cloudEventData)
    {
       try
       {
-         return handlaggningAdapter.readHandlaggning(handlaggningId);
+         return handlaggningAdapter.readHandlaggning(baseUrl, handlaggningId);
       }
       catch (HandlaggningException e)
       {

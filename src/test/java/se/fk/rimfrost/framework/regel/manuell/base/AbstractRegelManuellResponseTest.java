@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import se.fk.rimfrost.framework.regel.Utfall;
+import se.fk.rimfrost.framework.regel.manuell.helpers.WireMockRegelManuell;
 
 @Disabled("Base test class - not executable")
 public abstract class AbstractRegelManuellResponseTest extends AbstractRegelManuellTest
@@ -18,7 +19,7 @@ public abstract class AbstractRegelManuellResponseTest extends AbstractRegelManu
    @DisplayName("FRMM-FR-05.1, FRMM-FR-05.3: Korrekt utfall (JA) skickas i RegelResponse till response topic vid avslutning")
    void should_return_correct_regel_response_utfall(Utfall expectedUtfall, String handlaggningId)
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
       sendPostRegelManuellHandlaggningDone(handlaggningId);
       var regelResponse = regelKafkaConnector.waitForRegelResponse();
@@ -33,7 +34,7 @@ public abstract class AbstractRegelManuellResponseTest extends AbstractRegelManu
    @DisplayName("FRMM-FR-05.3: Handläggnings-ID inkluderas i RegelResponse till response topic")
    void should_return_correct_regel_response_handlaggning_id(String handlaggningId)
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       waitForRegelRequestProcessed(handlaggningId);
       sendPostRegelManuellHandlaggningDone(handlaggningId);
       var regelResponse = regelKafkaConnector.waitForRegelResponse();

@@ -187,6 +187,7 @@ public abstract class AbstractRegelManuellTest extends RegelTestBase
             .oulUppgiftId(UUID.fromString(WireMockRegelManuell.DEFAULT_UPPGIFT_ID))
             .uppgift(uppgift)
             .cloudEventData(cloudEventData)
+            .handlaggningInstanceBaseUrl(WireMockRegelManuell.getWireMockServer().baseUrl())
             .build();
    }
 

@@ -25,7 +25,8 @@ public class RegelManuellRuntimeFaultHandlingTest extends AbstractRegelManuellTe
    public void should_send_error_response_on_unexpected_exception_during_oul_create_uppgift() throws Exception
    {
       Mockito.doThrow(new RuntimeException()).when(oulUppgiftService).createOulUppgift(Mockito.any());
-      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.DEFAULT_HANDLAGGNING_ID);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(),
+            WireMockRegelManuell.DEFAULT_HANDLAGGNING_ID);
       var regelResponse = regelKafkaConnector.waitForRegelResponse();
       assertEquals(Utfall.ERROR, regelResponse.getData().getUtfall());
       assertEquals(RegelFelkod.RIMFROST_OTHER, regelResponse.getData().getError().getFelkod());

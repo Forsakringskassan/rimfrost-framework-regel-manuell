@@ -59,8 +59,10 @@ public class RegelAccessGuard
     */
    public void verifyAccess(UUID handlaggningId)
    {
-      var handlaggning = getHandlaggning(handlaggningId);
-      verifyAccess(handlaggning);
+      var correlationData = getCorrelationData(handlaggningId);
+      var handlaggning = getHandlaggning(correlationData.handlaggningInstanceBaseUrl(), handlaggningId);
+      var handlaggareId = resolveVerifiedIdentity();
+      checkAccess(handlaggning, correlationData, handlaggareId);
    }
 
    /**
@@ -72,15 +74,33 @@ public class RegelAccessGuard
     */
    public void verifyAccess(Handlaggning handlaggning)
    {
-      var handlaggareId = resolveUserIdentity();
+      var handlaggareId = resolveVerifiedIdentity();
+      var correlationData = getCorrelationData(handlaggning.id());
+      checkAccess(handlaggning, correlationData, handlaggareId);
+   }
 
+   /**
+    * Resolves the user identity and throws HTTP 401 if it cannot be determined.
+    * Called before any external service lookups that require a known caller.
+    */
+   private se.fk.rimfrost.framework.regel.manuell.logic.entity.Idtyp resolveVerifiedIdentity()
+   {
+      var handlaggareId = resolveUserIdentity();
       if (handlaggareId == null)
       {
          LOGGER.warn("Could not resolve user identity");
          throw new RegelManuellException(Response.Status.UNAUTHORIZED, "Could not resolve user identity");
       }
+      return handlaggareId;
+   }
 
-      var correlationData = getCorrelationData(handlaggning.id());
+   /**
+    * Core access check: verifies uppgift assignment and SID permission using already-fetched
+    * correlation data and resolved identity, to avoid redundant lookups across the two public overloads.
+    */
+   private void checkAccess(Handlaggning handlaggning, OulCorrelationData correlationData,
+         se.fk.rimfrost.framework.regel.manuell.logic.entity.Idtyp handlaggareId)
+   {
       var oulUppgiftUtforare = getOulUppgiftUtforare(correlationData.oulUppgiftId());
 
       if (oulUppgiftUtforare.isEmpty() || !isAssignedToUppgift(oulUppgiftUtforare.get(), handlaggareId))
@@ -110,11 +130,11 @@ public class RegelAccessGuard
       return correlationData;
    }
 
-   private Handlaggning getHandlaggning(UUID handlaggningId)
+   private Handlaggning getHandlaggning(String baseUrl, UUID handlaggningId)
    {
       try
       {
-         return handlaggningAdapter.readHandlaggning(handlaggningId);
+         return handlaggningAdapter.readHandlaggning(baseUrl, handlaggningId);
       }
       catch (HandlaggningException e)
       {

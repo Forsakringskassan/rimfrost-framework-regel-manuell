@@ -32,6 +32,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import se.fk.rimfrost.framework.regel.RegelTestData;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -86,7 +88,7 @@ public class RegelManuellAccessGuardTest
    void verifyAccess_should_read_handlaggning_when_called_with_id() throws Exception
    {
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(handlaggning.id())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(false);
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
       var oulUppgiftId = UUID.randomUUID();
@@ -95,7 +97,7 @@ public class RegelManuellAccessGuardTest
 
       assertDoesNotThrow(() -> guard.verifyAccess(handlaggning.id()));
 
-      verify(handlaggningAdapter).readHandlaggning(handlaggning.id());
+      verify(handlaggningAdapter).readHandlaggning(eq(RegelTestData.HANDLAGGNING_INSTANCE_BASE_URL), any());
       verify(oulUppgiftService).getCorrelationData(handlaggning.id());
    }
 
@@ -273,6 +275,7 @@ public class RegelManuellAccessGuardTest
    {
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.oulUppgiftId()).thenReturn(oulUppgiftId);
+      when(correlationData.handlaggningInstanceBaseUrl()).thenReturn(RegelTestData.HANDLAGGNING_INSTANCE_BASE_URL);
       when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
    }
 

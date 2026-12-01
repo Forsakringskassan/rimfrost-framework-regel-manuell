@@ -22,6 +22,7 @@ import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellMiddlewareServic
 import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellServiceInterface;
 import se.fk.rimfrost.framework.regel.manuell.logic.identity.UserIdentityHolder;
 import se.fk.rimfrost.framework.regel.oul.logic.OulUppgiftService;
+import se.fk.rimfrost.framework.regel.RegelTestData;
 import se.fk.rimfrost.framework.regel.oul.logic.entity.OulCorrelationData;
 import se.fk.rimfrost.framework.sid.adapter.SidAdapter;
 import se.fk.rimfrost.framework.sid.exception.SidException;
@@ -81,7 +82,7 @@ public class RegelManuellSidCheckTest
       var oulUppgiftId = UUID.randomUUID();
       var handlaggning = handlaggningWithIndivider();
 
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(true);
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
       givenCorrelationData(oulUppgiftId);
@@ -100,7 +101,7 @@ public class RegelManuellSidCheckTest
    {
       var oulUppgiftId = UUID.randomUUID();
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(true);
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
       givenCorrelationData(oulUppgiftId);
@@ -117,7 +118,7 @@ public class RegelManuellSidCheckTest
    void read_should_not_unassign_when_no_sid() throws Exception
    {
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(false);
       when(regelManuellService.readData(handlaggning)).thenReturn("value");
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
@@ -135,7 +136,7 @@ public class RegelManuellSidCheckTest
    {
       var oulUppgiftId = UUID.randomUUID();
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(true);
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
       givenCorrelationData(oulUppgiftId);
@@ -154,7 +155,7 @@ public class RegelManuellSidCheckTest
    void read_should_skip_unassign_when_oul_uppgift_id_is_null() throws Exception
    {
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(true);
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
       givenCorrelationData(null);
@@ -172,7 +173,7 @@ public class RegelManuellSidCheckTest
    void read_should_proceed_when_no_sid() throws Exception
    {
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(false);
       when(regelManuellService.readData(handlaggning)).thenReturn("value");
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
@@ -189,7 +190,7 @@ public class RegelManuellSidCheckTest
    {
       var oulUppgiftId = UUID.randomUUID();
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(true);
       when(permissionsAdapter.hasSidPermission(any(), any())).thenReturn(true);
       when(regelManuellService.readData(handlaggning)).thenReturn("value");
@@ -209,7 +210,7 @@ public class RegelManuellSidCheckTest
    {
       var oulUppgiftId = UUID.randomUUID();
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(true);
       when(regelManuellService.readData(handlaggning)).thenReturn("value");
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
@@ -229,7 +230,7 @@ public class RegelManuellSidCheckTest
    {
       var oulUppgiftId = UUID.randomUUID();
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(true);
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
       givenCorrelationData(oulUppgiftId);
@@ -249,7 +250,7 @@ public class RegelManuellSidCheckTest
          throws Exception
    {
       var handlaggning = handlaggningWithIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       doThrow(new SidException(errorType, "sid error")).when(sidAdapter).containsSid(any());
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
       givenCorrelationData(UUID.randomUUID());
@@ -265,7 +266,7 @@ public class RegelManuellSidCheckTest
    void read_should_proceed_when_rollerIYrkande_is_empty() throws Exception
    {
       var handlaggning = handlaggningWithoutIndivider();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(sidAdapter.containsSid(any())).thenReturn(false);
       when(regelManuellService.readData(handlaggning)).thenReturn("value");
       givenHandlaggareIdentity(ID_TYP, ID_VARDE);
@@ -307,6 +308,7 @@ public class RegelManuellSidCheckTest
    {
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.oulUppgiftId()).thenReturn(oulUppgiftId);
+      when(correlationData.handlaggningInstanceBaseUrl()).thenReturn(RegelTestData.HANDLAGGNING_INSTANCE_BASE_URL);
       when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
    }
 

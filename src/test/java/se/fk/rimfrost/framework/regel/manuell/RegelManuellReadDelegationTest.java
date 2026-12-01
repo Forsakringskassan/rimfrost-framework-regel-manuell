@@ -19,6 +19,7 @@ import se.fk.rimfrost.framework.regel.manuell.logic.RegelManuellTestService;
 import se.fk.rimfrost.framework.regel.manuell.logic.entity.ImmutableIdtyp;
 import se.fk.rimfrost.framework.regel.manuell.logic.identity.UserIdentityHolder;
 import se.fk.rimfrost.framework.regel.oul.logic.OulUppgiftService;
+import se.fk.rimfrost.framework.regel.RegelTestData;
 import se.fk.rimfrost.framework.regel.oul.logic.entity.OulCorrelationData;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -59,7 +60,7 @@ public class RegelManuellReadDelegationTest
    void read_should_delegate_to_readData_and_return_its_result() throws Exception
    {
       var handlaggning = buildHandlaggning();
-      when(handlaggningAdapter.readHandlaggning(any())).thenReturn(handlaggning);
+      when(handlaggningAdapter.readHandlaggning(any(), any())).thenReturn(handlaggning);
       when(regelService.readData(handlaggning)).thenReturn("expectedResult");
       givenCorrelationData();
       userIdentityHolder.setIdentity(ImmutableIdtyp.builder().typId("PERSONNR").varde("19901010-1234").build());
@@ -88,6 +89,7 @@ public class RegelManuellReadDelegationTest
    {
       var correlationData = mock(OulCorrelationData.class);
       when(correlationData.oulUppgiftId()).thenReturn(UUID.randomUUID());
+      when(correlationData.handlaggningInstanceBaseUrl()).thenReturn(RegelTestData.HANDLAGGNING_INSTANCE_BASE_URL);
       when(oulUppgiftService.getCorrelationData(any())).thenReturn(correlationData);
    }
 }

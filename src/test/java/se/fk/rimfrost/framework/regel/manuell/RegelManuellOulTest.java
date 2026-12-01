@@ -28,7 +28,7 @@ public class RegelManuellOulTest extends AbstractRegelManuellOulTest
    @DisplayName("FRMM-FR-01.3, FRMM-FR-02.1: Erbjudandenamn slås upp från referensdata och inkluderas i OUL-skapandeanropet")
    public void should_send_correct_erbjudande_values_with_oul_create_request(String handlaggningId) throws Exception
    {
-      regelKafkaConnector.sendRegelRequest(handlaggningId);
+      regelKafkaConnector.sendRegelRequest(WireMockRegelManuell.getWireMockServer().baseUrl(), handlaggningId);
       var captor = ArgumentCaptor.forClass(OulUppgiftSpec.class);
       Mockito.verify(oulUppgiftService, Mockito.timeout(5000)).createOulUppgift(captor.capture());
       var spec = captor.getValue();

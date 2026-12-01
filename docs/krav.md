@@ -10,7 +10,8 @@ underliggande ramverk upprepas inte.
 - **FRMM-FR-01.1** Ramverket ska konsumera `RegelDataRequest`-meddelanden via Kafka och starta
   regelkörningens livscykel.
 - **FRMM-FR-01.2** Vid `RegelDataRequest` ska ramverket hämta aktuellt handläggningsärende från
-  handläggningstjänsten.
+  handläggningstjänsten med `handlaggningInstanceBaseUrl` från `RegelDataRequest` som bas-URL
+  (se FRALL-FR-07).
 - **FRMM-FR-01.3** Ramverket ska slå upp erbjudandets namn från referensdata och använda det vid
   skapande av OUL-uppgiften.
 
@@ -18,6 +19,9 @@ underliggande ramverk upprepas inte.
 
 - **FRMM-FR-02.1** Ramverket ska skapa en regel-OUL-uppgift när en `RegelDataRequest` tas emot,
   via `createOperativUppgift` som tillhandahålls av `rimfrost-framework-regel-oul`.
+- **FRMM-FR-02.2** När ramverket bygger `OulUppgiftSpec` ska `handlaggningInstanceBaseUrl` från
+  `RegelDataRequest` skickas med, så att det lagras i `RegelCommonData` och kan återanvändas vid
+  efterföljande REST-anrop mot handläggningstjänsten.
 
 ### FRMM-FR-04 — REST-gränssnitt mot handläggarportalen
 
@@ -28,9 +32,12 @@ underliggande ramverk upprepas inte.
   - `POST /{handlaggningId}/done` — markera uppgiften som utförd
 - **FRMM-FR-04.2** `GET /{handlaggningId}` ska delegera datahämtning till regelimplementationens
   `readData()`-metod och returnera regelspecifik svarstyp `T`, inpackad tillsammans med
-  informationsaccessdata enligt FRMM-FR-09.
+  informationsaccessdata enligt FRMM-FR-09. Anrop mot handläggningstjänsten ska använda
+  `handlaggningInstanceBaseUrl` från lagrad korrelationsdata (se FRALL-FR-07).
 - **FRMM-FR-04.4** `PATCH /{handlaggningId}` ska delegera uppdateringen till
-  regelimplementationens `updateData()`-metod med regelspecifik förfråganstyp `Y`.
+  regelimplementationens `updateData()`-metod med regelspecifik förfråganstyp `Y`. Anrop mot
+  handläggningstjänsten ska använda `handlaggningInstanceBaseUrl` från lagrad korrelationsdata
+  (se FRALL-FR-07).
 - **FRMM-FR-04.5** `PATCH`-förfrågan ska valideras med `@Valid @NotNull` innan delegering.
 - **FRMM-FR-04.6** `POST /{handlaggningId}/done` ska delegera avslutningslogiken till
   regelimplementationens `done()`-metod.
@@ -49,7 +56,8 @@ underliggande ramverk upprepas inte.
 - **FRMM-FR-05.5** Ramverket ska skicka `RegelResponse` även om den sista uppdateringen av
   handläggningsärendet misslyckas, så att regelsvaret alltid når kundbehovsflödet.
 - **FRMM-FR-05.6** Ramverket ska uppdatera handläggningsärendet med uppgiftens slutstatus och
-  utföringstidsstämpel efter avslutning.
+  utföringstidsstämpel efter avslutning. Anropet ska använda `handlaggningInstanceBaseUrl` från
+  lagrad korrelationsdata (se FRALL-FR-07).
 - **FRMM-FR-05.7** `utfall`-värdet som skickas med `POST /{handlaggningId}/done` ska sparas i
   handläggningsärendet, så att utfallet är tillgängligt för konsumenter som inspekterar
   handläggningsdata och inte enbart konsumerar Kafka-svaret.
@@ -82,7 +90,9 @@ underliggande ramverk upprepas inte.
 
 - **FRMM-FR-08.1** Innan läsning, uppdatering och avslut av uppgift kopplad
   till handläggningsärende så ska ramverket kontrollera om någon av
-  handläggningsärendets individer har skyddad identitet via SID-tjänsten.
+  handläggningsärendets individer har skyddad identitet via SID-tjänsten. Hämtning av
+  handläggningsärendet i samband med SID-kontrollen ska använda `handlaggningInstanceBaseUrl`
+  från lagrad korrelationsdata (se FRALL-FR-07).
 - **FRMM-FR-08.2** Individerna hämtas från `handlaggning.yrkande().rollerIYrkande()` och
   skickas i en `POST /sid/status`-förfrågan till SID-tjänsten.
 - **FRMM-FR-08.3** Om en eller flera individer har skyddad identitet och handläggaren saknar
