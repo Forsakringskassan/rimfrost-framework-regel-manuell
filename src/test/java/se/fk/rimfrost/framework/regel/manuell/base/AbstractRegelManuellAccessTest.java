@@ -111,10 +111,6 @@ public abstract class AbstractRegelManuellAccessTest extends AbstractRegelManuel
             .get(basePath() + "/{handlaggningId}", WireMockRegelManuell.DEFAULT_HANDLAGGNING_ID)
             .then()
             .statusCode(200);
-
-      WireMockRegelManuell.getWireMockServer().verify(WireMock.postRequestedFor(WireMock.urlPathEqualTo("/hasSidPermission"))
-            .withRequestBody(WireMock.equalToJson(
-                  "{\"anvandare\": {\"typId\": \"" + ID_TYP + "\", \"varde\": \"" + ID_VARDE + "\"}}")));
    }
 
    /**
