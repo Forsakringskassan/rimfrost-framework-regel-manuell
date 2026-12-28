@@ -94,6 +94,29 @@ public abstract class AbstractRegelManuellAccessTest extends AbstractRegelManuel
       verify(oulUppgiftService).tryUnassignOulUppgift(any());
    }
 
+   @Test
+   @DisplayName("FRMM-FR-08.9/08.10: GET returnerar 200 när SID detekteras och behörighetstjänsten ger handläggaren SID-behörighet")
+   void get_should_return_200_when_sid_detected_with_permission()
+   {
+      stub(WireMock.post(WireMock.urlPathEqualTo("/sid/status"))
+            .willReturn(WireMock.okJson("{\"sid\": true}")));
+      stub(WireMock.post(WireMock.urlPathEqualTo("/hasSidPermission"))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.typId", WireMock.equalTo(ID_TYP)))
+            .withRequestBody(WireMock.matchingJsonPath("$.anvandare.varde", WireMock.equalTo(ID_VARDE)))
+            .willReturn(WireMock.okJson("true")));
+
+      given()
+            .header(HttpHeaders.AUTHORIZATION, AUTHORIZATION_HEADER_VALUE)
+            .when()
+            .get(basePath() + "/{handlaggningId}", WireMockRegelManuell.DEFAULT_HANDLAGGNING_ID)
+            .then()
+            .statusCode(200);
+
+      WireMockRegelManuell.getWireMockServer().verify(WireMock.postRequestedFor(WireMock.urlPathEqualTo("/hasSidPermission"))
+            .withRequestBody(WireMock.equalToJson(
+                  "{\"anvandare\": {\"typId\": \"" + ID_TYP + "\", \"varde\": \"" + ID_VARDE + "\"}}")));
+   }
+
    /**
     * Stubs a precondition that defines the scenario of a test. Uses the highest priority, so it
     * applies regardless of the defaults and of mappings defined by the rule implementation.
