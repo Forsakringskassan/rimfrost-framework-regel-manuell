@@ -5,7 +5,7 @@ on:
 
 jobs:
   check-internal-deps:
-    uses: Forsakringskassan/rimfrost-workflows/.github/workflows/check-internal-deps.yaml@main
+    uses: Forsakringskassan/rimfrost-workflows/.github/workflows/check-internal-deps.yaml@feat/FKPOC-1684-warn-on-ignored-version-pins
     permissions:
       contents: read
       packages: read
