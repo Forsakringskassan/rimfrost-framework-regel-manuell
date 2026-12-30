@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-framework-regel-manuell.
 
+## 1.8.1 (2026-12-30)
+
+### Bug Fixes
+
+-  bump rimfrost-framework-regel to 1.8.0, rimfrost-framework-referensdata-interface to 1.2.0, rimfrost-framework-sid-adapter to 0.1.0, rimfrost-adapter-permissions to 0.2.0, rimfrost-adapter-identity to 0.1.0 ([f5282](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/f5282644b662ed8) Ulf Slunga)  
+
 ## 1.8.0 (2026-12-30)
 
 ### Features
