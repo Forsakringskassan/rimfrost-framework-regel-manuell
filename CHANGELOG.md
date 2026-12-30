@@ -2,6 +2,21 @@
 
 Changelog of rimfrost-framework-regel-manuell.
 
+## 1.8.0 (2026-12-30)
+
+### Features
+
+-  bumpa permissions till 0.1.0 och lägg till ignoreVersions för regel 1.7.2 ([c6b56](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/c6b56fc8f88b4e5) Ulf Slunga)  
+-  lägg till dep-check workflow för interna beroenden ([ef149](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/ef14954e08a0ee5) Ulf Slunga)  
+
+### Bug Fixes
+
+-  upgrade rimfrost-framework-regel-oul to 0.5.0 and rimfrost-framework-regel to 1.7.2 ([61afa](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/61afa8bbb55a9fc) Ulf Slunga)  
+-  **deps**  update dependency se.fk.rimfrost.framework.regel.oul:rimfrost-framework-regel-oul-openapi-jaxrs-spec to v0.0.6 ([d26fb](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/d26fbea8748cff6) renovate[bot])  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([58f7b](https://github.com/Forsakringskassan/rimfrost-framework-regel-manuell/commit/58f7b634373a3ee) renovate[bot])  
 ## 1.7.0 (2026-12-01)
 
 ### Features

@@ -73,16 +73,10 @@
       <artifactId>rimfrost-framework-regel-oul</artifactId>
       <version>0.5.0</version>
     </dependency>
-    <!-- Pinnad till 1.7.1: framework-regel-oul 0.5.0 drar in 1.7.2 (regel-asyncapi 2.0.0, ny SpecVersion). Ta bort när FKPOC-1676 är klar -->
     <dependency>
       <groupId>se.fk.rimfrost.framework.regel</groupId>
       <artifactId>rimfrost-framework-regel</artifactId>
-      <version>1.7.1</version>
-    </dependency>
-    <dependency>
-      <groupId>se.fk.rimfrost.framework.regel</groupId>
-      <artifactId>rimfrost-framework-regel</artifactId>
-      <version>1.7.1</version>
+      <version>1.7.2</version>
       <classifier>tests</classifier>
       <scope>test</scope>
     </dependency>
